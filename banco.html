@@ -4,22 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Banco de exámenes · AEIC</title>
+  <meta name="description" content="Exámenes y quices anteriores de Ingeniería Civil UCR, organizados por curso y semestre.">
   <link rel="icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/configuracion.js" defer></script>
+  <script src="js/datos.js" defer></script>
   <script src="js/componentes.js" defer></script>
+  <script src="js/banco.js" defer></script>
 </head>
 <body data-pagina="banco">
   <div id="encabezado"></div>
 
-  <!-- Página en construcción: se completa en las próximas partes -->
-  <main class="contenedor pronto">
-    <h1>Banco de exámenes</h1>
-    <p>Aquí estará el buscador de cursos con el enlace a cada carpeta de Google Drive. Muy pronto.</p>
-    <a class="boton boton-amarillo" href="index.html">Volver al inicio</a>
+  <main>
+    <!-- Cabecera de la sección con el buscador -->
+    <section class="cabecera-seccion cabecera-azul">
+      <div class="contenedor">
+        <h1>Banco de exámenes</h1>
+        <p>Buscá tu curso y abrí su carpeta de Google Drive con exámenes y quices anteriores.</p>
+        <label for="buscar">Buscar curso o código</label>
+        <input id="buscar" class="buscador" type="search" placeholder="Ej.: Estática o IC-0401" autocomplete="off">
+        <p class="resultado-busqueda" id="resultado-busqueda" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Lista de cursos por semestre (pestaña "Banco" de la hoja) -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="semestres" id="semestres"><p class="aviso-vacio">Cargando cursos…</p></div>
+        <p class="aviso-vacio" id="sin-resultados" hidden>No encontramos ese curso. Probá con otra palabra o con el código.</p>
+      </div>
+    </section>
   </main>
 
   <div id="pie"></div>

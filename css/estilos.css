@@ -249,3 +249,52 @@ h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; margin: 0; }
 
 /* Mensaje cuando algo no carga */
 .aviso-vacio { color: var(--texto-suave); font-size: 15px; margin: 0; }
+
+/* ---------- Cabecera de cada sección ---------- */
+.cabecera-seccion { padding: 28px 0 24px; }
+.cabecera-seccion h1 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+.cabecera-seccion p { margin: 0 0 18px; font-size: 15px; max-width: 620px; }
+.cabecera-seccion label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.cabecera-azul { background: var(--azul); color: var(--blanco); }
+.cabecera-celeste { background: var(--celeste); color: var(--marino); }
+@media (min-width: 900px) {
+  .cabecera-seccion { padding: 48px 0 40px; }
+  .cabecera-seccion h1 { font-size: 44px; }
+  .cabecera-seccion p { font-size: 18px; }
+}
+
+.buscador {
+  width: 100%; max-width: 560px; height: 52px; border: none; border-radius: 999px;
+  padding: 0 22px; font: 16px var(--fuente-texto); color: var(--marino);
+}
+.resultado-busqueda { margin: 10px 0 0 !important; font-size: 14px !important; font-weight: 600; min-height: 1em; }
+
+/* ---------- Banco: semestres y cursos ---------- */
+.semestres { display: grid; gap: 10px; }
+.semestre { border-radius: 16px; background: var(--celeste-suave); overflow: hidden; }
+.semestre summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 56px; padding: 0 18px;
+  font: 700 17px var(--fuente-titulos);
+}
+.semestre summary::-webkit-details-marker { display: none; }
+.semestre summary::after { content: "+"; font-size: 22px; line-height: 1; }
+.semestre[open] summary::after { content: "−"; }
+.semestre-cuenta { margin-left: auto; font: 500 13px var(--fuente-texto); color: var(--texto-suave); }
+.semestre[open] { background: var(--marino); }
+.semestre[open] summary { color: var(--blanco); }
+.semestre[open] .semestre-cuenta { color: var(--celeste); }
+
+.cursos { list-style: none; margin: 0; padding: 0 8px 10px; display: grid; gap: 8px; }
+.curso {
+  background: var(--blanco); border-radius: 12px; padding: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.curso-nombre { margin: 0; font-weight: 700; font-size: 16px; }
+.curso-codigo { margin: 2px 0 0; font-size: 13px; color: var(--texto-suave); }
+.curso .boton { min-height: 44px; padding: 10px 16px; font-size: 14px; white-space: nowrap; }
+.curso-pronto { font-size: 13px; color: var(--texto-suave); white-space: nowrap; }
+@media (min-width: 900px) {
+  .cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 12px 12px; }
+}
