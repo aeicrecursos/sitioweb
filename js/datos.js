@@ -8,7 +8,8 @@
 /* Lee una pestaña de la hoja por su nombre (por ejemplo "Avisos"). */
 async function leerPestana(nombre) {
   if (!CONFIG.idHoja) return DATOS_EJEMPLO[nombre] || [];
-  const url = `https://docs.google.com/spreadsheets/d/${CONFIG.idHoja}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(nombre)}`;
+  /* headers=1: la fila 1 siempre son los títulos (sin esto Google a veces junta la fila 1 y la 2). */
+  const url = `https://docs.google.com/spreadsheets/d/${CONFIG.idHoja}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(nombre)}`;
   const respuesta = await fetch(url);
   if (!respuesta.ok) throw new Error(`No se pudo leer la pestaña ${nombre}`);
   const filas = leerCSV(await respuesta.text());
