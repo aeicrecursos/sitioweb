@@ -298,3 +298,42 @@ h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; margin: 0; }
 @media (min-width: 900px) {
   .cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 12px 12px; }
 }
+
+/* ---------- Recursos ---------- */
+.cabecera-marino { background: var(--marino); color: var(--blanco); }
+.recursos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.recurso {
+  border-radius: 16px; padding: 16px 18px; min-height: 72px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transition: transform .15s ease;
+}
+a.recurso:hover { transform: translateY(-2px); }
+.recurso svg { flex-shrink: 0; }
+.recurso-nombre { margin: 0; font-weight: 700; font-size: 16px; }
+.recurso-desc { margin: 3px 0 0; font-size: 14px; opacity: .85; }
+.recurso-suave { background: var(--celeste-suave); color: var(--marino); }
+.recurso-pronto { background: var(--celeste-suave); color: var(--texto-suave); }
+.recurso-pronto span { font-size: 13px; white-space: nowrap; }
+@media (min-width: 900px) { .recursos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+
+/* ---------- Sobre la AEIC ---------- */
+.texto-largo { margin: 0; font-size: 16px; line-height: 1.65; color: #2d5366; max-width: 720px; }
+.junta { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+.miembro { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.miembro-foto { width: 112px; height: 112px; border-radius: 50%; border: 4px solid; object-fit: cover; margin-bottom: 6px; }
+.miembro-iniciales {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--celeste-suave); font: 800 30px var(--fuente-titulos); color: var(--marino);
+}
+.miembro-nombre { margin: 0; font-weight: 700; font-size: 15px; }
+.miembro-puesto { margin: 0; font-size: 13px; color: var(--texto-suave); }
+.miembro-correo { font-size: 13px; color: #1a7f98; word-break: break-all; }
+@media (min-width: 900px) { .junta { grid-template-columns: repeat(4, minmax(0, 1fr)); } .miembro-foto { width: 140px; height: 140px; } }
+
+.contactos { display: grid; gap: 10px; max-width: 560px; }
+.contacto { background: var(--celeste-suave); border-radius: 16px; padding: 14px 18px; display: flex; flex-direction: column; }
+.contacto[hidden] { display: none; }
+.contacto span { font-size: 13px; color: var(--texto-suave); }
+.contacto strong { font-size: 16px; }
+a.contacto:hover strong { text-decoration: underline; }
+.contactos .boton { margin-top: 6px; }

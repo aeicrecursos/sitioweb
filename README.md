@@ -13,10 +13,11 @@ Noticias, calendario, recursos, junta directiva y banco de exámenes se editan e
 | `index.html` | Portada |
 | `noticias.html`, `banco.html`, `recursos.html`, `sobre.html` | Las demás secciones |
 | `css/estilos.css` | Colores, letras y diseño. Los colores oficiales están al inicio. |
-| `js/configuracion.js` | **El único archivo que normalmente hay que tocar**: ID de la hoja, correo, Instagram, buzón. |
+| `js/configuracion.js` | **El único archivo que normalmente hay que tocar**: ID de la hoja, correo, Instagram, buzón, texto de "Quiénes somos" y oficina. |
 | `js/componentes.js` | Menú, encabezado y pie de página (iguales en todas las páginas). |
 | `js/datos.js` | Lee la hoja de Google Sheets. |
 | `js/inicio.js` | Arma la portada con los datos de la hoja. |
+| `js/banco.js`, `js/recursos.js`, `js/sobre.js` | Arman cada sección con los datos de la hoja. |
 | `img/` | Logos y favicon. |
 
 ## Conectar la hoja

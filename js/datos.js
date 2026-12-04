@@ -111,6 +111,11 @@ const DATOS_EJEMPLO = {
     { Orden: "2", Nombre: "Banco de exámenes", "Descripción": "Exámenes por curso y semestre.", Enlace: "banco.html", "Acceso rápido": "Sí" },
     { Orden: "3", Nombre: "Sitio de la Escuela", "Descripción": "Información oficial de la EIC.", Enlace: "https://eic.ucr.ac.cr/", "Acceso rápido": "Sí" },
     { Orden: "4", Nombre: "Ofertas laborales", "Descripción": "Pasantías y empleos.", Enlace: "", "Acceso rápido": "Sí" },
+    { Orden: "5", Nombre: "Mediación Virtual", "Descripción": "Aula virtual de los cursos.", Enlace: "https://mv.mediacionvirtual.ucr.ac.cr/login/index.php", "Acceso rápido": "No" },
+    { Orden: "6", Nombre: "eMatrícula", "Descripción": "Matrícula de cursos.", Enlace: "https://ematricula.ucr.ac.cr/ematricula/informacionMatricula.do", "Acceso rápido": "No" },
+    { Orden: "7", Nombre: "Plan de estudios", "Descripción": "Plan de la carrera.", Enlace: "", "Acceso rápido": "No" },
+    { Orden: "8", Nombre: "Guía de horarios", "Descripción": "Horarios de cursos de la UCR.", Enlace: "https://guiahorarios.ucr.ac.cr/ggh/", "Acceso rápido": "No" },
+    { Orden: "9", Nombre: "Oficina de Administración Financiera", "Descripción": "Pagos y trámites financieros.", Enlace: "https://oaf.ucr.ac.cr/", "Acceso rápido": "No" },
   ],
   Banco: [
     { Semestre: "II", Curso: "Química intensiva", "Código": "Q-0114", "Carpeta de Drive (enlace)": "" },
@@ -129,5 +134,11 @@ const DATOS_EJEMPLO = {
     { Semestre: "VII", Curso: "Hidráulica", "Código": "IC-0709", "Carpeta de Drive (enlace)": "" },
     { Semestre: "VII", Curso: "Métodos constructivos", "Código": "IC-0704", "Carpeta de Drive (enlace)": "" },
     { Semestre: "VII", Curso: "Transportes", "Código": "IC-0711", "Carpeta de Drive (enlace)": "" },
+  ],
+  Junta: [
+    { Orden: "1", Puesto: "Puesto", Nombre: "Ejemplo: Nombre Apellido", "Foto (enlace)": "", Correo: "" },
+    { Orden: "2", Puesto: "Puesto", Nombre: "Ejemplo: Nombre Apellido", "Foto (enlace)": "", Correo: "" },
+    { Orden: "3", Puesto: "Puesto", Nombre: "Ejemplo: Nombre Apellido", "Foto (enlace)": "", Correo: "" },
+    { Orden: "4", Puesto: "Puesto", Nombre: "Ejemplo: Nombre Apellido", "Foto (enlace)": "", Correo: "" },
   ],
 };

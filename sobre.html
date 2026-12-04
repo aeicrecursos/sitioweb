@@ -3,23 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sobre la AEIC · AEIC</title>
+  <title>Sobre la AEIC</title>
+  <meta name="description" content="Quiénes somos, junta directiva y contacto de la Asociación de Estudiantes de Ingeniería Civil UCR.">
   <link rel="icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/configuracion.js" defer></script>
+  <script src="js/datos.js" defer></script>
   <script src="js/componentes.js" defer></script>
+  <script src="js/sobre.js" defer></script>
 </head>
 <body data-pagina="sobre">
   <div id="encabezado"></div>
 
-  <!-- Página en construcción: se completa en las próximas partes -->
-  <main class="contenedor pronto">
-    <h1>Sobre la AEIC</h1>
-    <p>Aquí estará quiénes somos, la junta directiva y el contacto. Muy pronto.</p>
-    <a class="boton boton-amarillo" href="index.html">Volver al inicio</a>
+  <main>
+    <section class="cabecera-seccion cabecera-marino">
+      <div class="contenedor">
+        <h1>Sobre la AEIC</h1>
+        <p>Asociación de Estudiantes de Ingeniería Civil de la Universidad de Costa Rica.</p>
+      </div>
+    </section>
+
+    <!-- Texto en js/configuracion.js (quienesSomos) -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Quiénes somos</h2>
+        <p class="texto-largo" id="quienes-somos"></p>
+      </div>
+    </section>
+
+    <!-- Pestaña "Junta" de la hoja -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Junta directiva</h2>
+        <ul class="junta" id="junta"><li class="aviso-vacio">Cargando…</li></ul>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Contacto</h2>
+        <div class="contactos">
+          <a class="contacto" href="mailto:aeic.fi@ucr.ac.cr"><span>Correo</span><strong>aeic.fi@ucr.ac.cr</strong></a>
+          <a class="contacto" href="https://www.instagram.com/aeic_ucr/" target="_blank" rel="noopener"><span>Instagram</span><strong>@aeic_ucr</strong></a>
+          <div class="contacto" id="caja-oficina" hidden><span>Oficina</span><strong id="oficina"></strong></div>
+          <a class="boton boton-amarillo" href="https://forms.gle/CDkoqywQiLWQoYfbA" target="_blank" rel="noopener">Buzón de sugerencias</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="pie"></div>

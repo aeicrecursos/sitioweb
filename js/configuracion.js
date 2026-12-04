@@ -16,4 +16,9 @@ const CONFIG = {
   instagramUsuario: "@aeic_ucr",
   buzon: "https://forms.gle/CDkoqywQiLWQoYfbA",
   reservaSalas: "https://misalaucr.com/login.php",
+
+  /* Textos de la página "Sobre la AEIC".
+     Si se dejan vacíos, la página muestra un mensaje de "pronto". */
+  quienesSomos: "",
+  oficina: "",
 };
