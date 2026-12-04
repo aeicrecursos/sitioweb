@@ -9,7 +9,7 @@ const CONFIG = {
      https://docs.google.com/spreadsheets/d/  ESTE_ES_EL_ID  /edit
      La hoja debe estar compartida como "Cualquier persona con el enlace: Lector".
      Mientras esté vacío, la página muestra datos de ejemplo. */
-  idHoja: "",
+  idHoja: "11RhVr4IPlU1floWSyJcy8k6oHs9Yb1_y0hCAIjagBxg",
 
   correo: "aeic.fi@ucr.ac.cr",
   instagram: "https://www.instagram.com/aeic_ucr/",
