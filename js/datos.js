@@ -83,6 +83,11 @@ function normalizar(texto) {
   return String(texto || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 }
 
+/* Crea un identificador para enlazar a un aviso: "Semana de Ingeniería" → "semana-de-ingenieria" */
+function idAviso(aviso) {
+  return "aviso-" + normalizar(aviso["Título"]).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+}
+
 /* Muestra una franja si la página está usando datos de ejemplo. */
 function avisarDatosEjemplo() {
   if (CONFIG.idHoja) return;
@@ -96,7 +101,7 @@ document.addEventListener("DOMContentLoaded", avisarDatosEjemplo);
 /* ---------- Datos de ejemplo (solo mientras no haya hoja) ---------- */
 const DATOS_EJEMPLO = {
   Avisos: [
-    { Publicar: "Sí", Fecha: "2026-12-03", Tipo: "Actividad", "Título": "Ejemplo: Semana de Ingeniería Civil", Resumen: "El aviso marcado como Destacado en la hoja aparece aquí, con su foto de fondo.", "Foto (enlace)": "", "Más información (enlace)": "", Destacado: "Sí" },
+    { Publicar: "Sí", Fecha: "2026-12-03", Tipo: "Actividad", "Título": "Ejemplo: Semana de Ingeniería Civil", Resumen: "El aviso marcado como Destacado en la hoja aparece aquí, con su foto de fondo.", "Texto completo": "Este es el texto completo del aviso. Se muestra en la página de Noticias al tocar \"Leer más\".\n\nPuede tener varios párrafos.", "Foto (enlace)": "", "Más información (enlace)": "", Destacado: "Sí" },
     { Publicar: "Sí", Fecha: "2026-12-02", Tipo: "Aviso", "Título": "Ejemplo: nuevo horario de salas", Resumen: "Resumen corto de la noticia.", Destacado: "No" },
     { Publicar: "Sí", Fecha: "2026-12-01", Tipo: "Académico", "Título": "Ejemplo: fechas de matrícula", Resumen: "Resumen corto de la noticia.", Destacado: "No" },
     { Publicar: "Sí", Fecha: "2026-11-28", Tipo: "Actividad", "Título": "Ejemplo: charla de práctica profesional", Resumen: "Resumen corto de la noticia.", Destacado: "No" },

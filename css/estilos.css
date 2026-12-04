@@ -337,3 +337,21 @@ a.recurso:hover { transform: translateY(-2px); }
 .contacto strong { font-size: 16px; }
 a.contacto:hover strong { text-decoration: underline; }
 .contactos .boton { margin-top: 6px; }
+
+/* ---------- Noticias y calendario ---------- */
+.cabecera-amarilla { background: var(--amarillo); color: var(--marino); }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.filtro {
+  min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--marino); background: var(--blanco); color: var(--marino);
+  font: 600 14px var(--fuente-texto);
+}
+.filtro[aria-pressed="true"] { background: var(--marino); color: var(--blanco); }
+.leer-mas { margin-top: 10px; }
+.leer-mas summary { cursor: pointer; color: #1a7f98; font-weight: 700; }
+.texto-completo p { margin: 10px 0 0; font-size: 15px; color: var(--marino); }
+.noticia.resaltado { box-shadow: 0 0 0 4px var(--amarillo); }
+html { scroll-padding-top: 84px; }
+.mes-titulo { font-size: 18px; font-weight: 800; margin: 20px 0 10px; }
+.mes-titulo:first-child { margin-top: 0; }
+.actividad h4 { margin: 0; font: 700 16px var(--fuente-texto); }

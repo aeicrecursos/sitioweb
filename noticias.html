@@ -4,22 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Noticias y actividades · AEIC</title>
+  <meta name="description" content="Noticias, avisos y calendario de actividades de la AEIC, Ingeniería Civil UCR.">
   <link rel="icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/configuracion.js" defer></script>
+  <script src="js/datos.js" defer></script>
   <script src="js/componentes.js" defer></script>
+  <script src="js/noticias.js" defer></script>
 </head>
 <body data-pagina="noticias">
   <div id="encabezado"></div>
 
-  <!-- Página en construcción: se completa en las próximas partes -->
-  <main class="contenedor pronto">
-    <h1>Noticias y actividades</h1>
-    <p>Aquí estarán todas las noticias, avisos y el calendario completo. Muy pronto.</p>
-    <a class="boton boton-amarillo" href="index.html">Volver al inicio</a>
+  <main>
+    <section class="cabecera-seccion cabecera-amarilla">
+      <div class="contenedor">
+        <h1>Noticias y actividades</h1>
+        <p>Avisos, novedades y todo lo que se viene en la AEIC.</p>
+        <a class="boton boton-marino" href="#calendario">Ver calendario</a>
+      </div>
+    </section>
+
+    <!-- Noticias (pestaña "Avisos" de la hoja) -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Noticias</h2>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+        <div class="noticias" id="lista-noticias"><p class="aviso-vacio">Cargando…</p></div>
+      </div>
+    </section>
+
+    <!-- Calendario (pestaña "Calendario" de la hoja) -->
+    <section class="seccion" id="calendario">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Calendario de actividades</h2>
+        <div id="calendario-lista"><p class="aviso-vacio">Cargando…</p></div>
+      </div>
+    </section>
   </main>
 
   <div id="pie"></div>

@@ -17,7 +17,7 @@ Noticias, calendario, recursos, junta directiva y banco de exámenes se editan e
 | `js/componentes.js` | Menú, encabezado y pie de página (iguales en todas las páginas). |
 | `js/datos.js` | Lee la hoja de Google Sheets. |
 | `js/inicio.js` | Arma la portada con los datos de la hoja. |
-| `js/banco.js`, `js/recursos.js`, `js/sobre.js` | Arman cada sección con los datos de la hoja. |
+| `js/banco.js`, `js/recursos.js`, `js/sobre.js`, `js/noticias.js` | Arman cada sección con los datos de la hoja. |
 | `img/` | Logos y favicon. |
 
 ## Conectar la hoja

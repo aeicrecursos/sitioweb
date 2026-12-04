@@ -19,6 +19,6 @@ const CONFIG = {
 
   /* Textos de la página "Sobre la AEIC".
      Si se dejan vacíos, la página muestra un mensaje de "pronto". */
-  quienesSomos: "",
-  oficina: "",
+  quienesSomos: "Somos la Asociación de Estudiantes de Ingeniería Civil de la Universidad de Costa Rica. Nuestro propósito es acompañar a la comunidad estudiantil en su día a día: te ayudamos con información general, material de práctica y otros servicios pensados para que avancés en la carrera. Si necesitás algo, acercate a nuestra oficina o escribinos.",
+  oficina: "Facultad de Ingeniería, Ciudad de la Investigación. Edificio administrativo, tercer piso, frente al aula 312 (PEC).",
 };

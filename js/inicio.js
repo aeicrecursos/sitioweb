@@ -50,7 +50,7 @@ function dibujarDestacado(avisos) {
   const foto = enlaceFoto(aviso["Foto (enlace)"]);
   if (foto) caja.style.backgroundImage = `linear-gradient(rgba(2,48,71,.15), rgba(2,48,71,.35)), url('${foto}')`;
   else caja.classList.add("foto-relleno");
-  const mas = enlaceSeguro(aviso["Más información (enlace)"]) || "noticias.html";
+  const mas = enlaceSeguro(aviso["Más información (enlace)"]) || `noticias.html#${idAviso(aviso)}`;
   caja.innerHTML = `<div class="contenedor"><div class="portada-tarjeta">
     <span class="etiqueta etiqueta-destacado">Destacado</span>
     <h1>${escapar(aviso["Título"])}</h1>
@@ -93,7 +93,7 @@ function dibujarNoticias(avisos) {
   const destacado = avisos.find(a => esSi(a.Destacado));
   const lista = avisos.filter(a => a !== destacado).slice(0, 3);
   document.getElementById("noticias").innerHTML = lista.map(a => {
-    const mas = enlaceSeguro(a["Más información (enlace)"]) || "noticias.html";
+    const mas = `noticias.html#${idAviso(a)}`;
     return `<a class="noticia" href="${escapar(mas)}">
       <div ${cajaFoto("noticia-foto", a["Foto (enlace)"])}></div>
       <div class="noticia-cuerpo">
