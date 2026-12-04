@@ -1,0 +1,115 @@
+/* =========================================================
+   Lectura de la hoja de Google Sheets
+   Cada pestaña se convierte en una lista de filas.
+   Ejemplo: una fila de "Avisos" queda como
+   { "Publicar": "Sí", "Título": "...", "Tipo": "Aviso", ... }
+   ========================================================= */
+
+/* Lee una pestaña de la hoja por su nombre (por ejemplo "Avisos"). */
+async function leerPestana(nombre) {
+  if (!CONFIG.idHoja) return DATOS_EJEMPLO[nombre] || [];
+  const url = `https://docs.google.com/spreadsheets/d/${CONFIG.idHoja}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(nombre)}`;
+  const respuesta = await fetch(url);
+  if (!respuesta.ok) throw new Error(`No se pudo leer la pestaña ${nombre}`);
+  const filas = leerCSV(await respuesta.text());
+  const titulos = (filas.shift() || []).map(t => t.trim());
+  return filas
+    .filter(fila => fila.some(celda => celda.trim() !== ""))
+    .map(fila => Object.fromEntries(titulos.map((t, i) => [t, (fila[i] || "").trim()])));
+}
+
+/* Convierte texto CSV en una tabla (respeta comas y saltos dentro de comillas). */
+function leerCSV(texto) {
+  const filas = []; let fila = []; let celda = ""; let entreComillas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (entreComillas) {
+      if (c === '"' && texto[i + 1] === '"') { celda += '"'; i++; }
+      else if (c === '"') entreComillas = false;
+      else celda += c;
+    } else if (c === '"') entreComillas = true;
+    else if (c === ",") { fila.push(celda); celda = ""; }
+    else if (c === "\n") { fila.push(celda); filas.push(fila); fila = []; celda = ""; }
+    else if (c !== "\r") celda += c;
+  }
+  if (celda !== "" || fila.length) { fila.push(celda); filas.push(fila); }
+  return filas;
+}
+
+/* ---------- Ayudantes ---------- */
+
+/* Evita que el texto de la hoja se interprete como código HTML. */
+function escapar(texto) {
+  return String(texto ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* Solo deja pasar enlaces http/https/mailto (o páginas propias .html). */
+function enlaceSeguro(url) {
+  const u = String(url || "").trim();
+  if (/^(https?:|mailto:)/i.test(u) || /^[\w-]+\.html(#.*)?$/.test(u)) return u;
+  return "";
+}
+
+/* "Sí", "si", "SI", "x" → verdadero */
+function esSi(valor) {
+  return /^(s[ií]|x|true|1)$/i.test(String(valor || "").trim());
+}
+
+/* Convierte un enlace de Google Drive en un enlace directo a la imagen. */
+function enlaceFoto(url) {
+  const u = enlaceSeguro(url);
+  const id = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/);
+  return id ? `https://lh3.googleusercontent.com/d/${id[1]}` : u;
+}
+
+/* Acepta fechas 2026-12-10, 10/12/2026 o 10-12-2026 (día/mes/año). */
+function leerFecha(texto) {
+  const t = String(texto || "").trim();
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = t.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
+  if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+  return null;
+}
+
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "set", "oct", "nov", "dic"];
+function fechaCorta(fecha) {
+  return fecha ? `${fecha.getDate()} ${MESES[fecha.getMonth()]}.` : "";
+}
+
+/* Quita tildes y pasa a minúsculas, para comparar textos. */
+function normalizar(texto) {
+  return String(texto || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+}
+
+/* Muestra una franja si la página está usando datos de ejemplo. */
+function avisarDatosEjemplo() {
+  if (CONFIG.idHoja) return;
+  const franja = document.createElement("p");
+  franja.textContent = "Vista previa con datos de ejemplo: falta conectar la hoja de Google Sheets en js/configuracion.js.";
+  franja.style.cssText = "margin:0;padding:10px 16px;background:#ffb703;color:#023047;font-weight:600;font-size:14px;text-align:center";
+  document.body.prepend(franja);
+}
+document.addEventListener("DOMContentLoaded", avisarDatosEjemplo);
+
+/* ---------- Datos de ejemplo (solo mientras no haya hoja) ---------- */
+const DATOS_EJEMPLO = {
+  Avisos: [
+    { Publicar: "Sí", Fecha: "2026-12-03", Tipo: "Actividad", "Título": "Ejemplo: Semana de Ingeniería Civil", Resumen: "El aviso marcado como Destacado en la hoja aparece aquí, con su foto de fondo.", "Foto (enlace)": "", "Más información (enlace)": "", Destacado: "Sí" },
+    { Publicar: "Sí", Fecha: "2026-12-02", Tipo: "Aviso", "Título": "Ejemplo: nuevo horario de salas", Resumen: "Resumen corto de la noticia.", Destacado: "No" },
+    { Publicar: "Sí", Fecha: "2026-12-01", Tipo: "Académico", "Título": "Ejemplo: fechas de matrícula", Resumen: "Resumen corto de la noticia.", Destacado: "No" },
+    { Publicar: "Sí", Fecha: "2026-11-28", Tipo: "Actividad", "Título": "Ejemplo: charla de práctica profesional", Resumen: "Resumen corto de la noticia.", Destacado: "No" },
+  ],
+  Calendario: [
+    { Publicar: "Sí", Fecha: "2027-01-20", Hora: "9:00 a. m.", Actividad: "Ejemplo: taller de software", Lugar: "Laboratorio" },
+    { Publicar: "Sí", Fecha: "2026-12-10", Hora: "5:00 p. m.", Actividad: "Ejemplo: charla de práctica profesional", Lugar: "Auditorio de la EIC" },
+    { Publicar: "Sí", Fecha: "2026-12-15", Hora: "12:00 m. d.", Actividad: "Ejemplo: convivio de fin de semestre", Lugar: "Plaza de Ingeniería" },
+  ],
+  Recursos: [
+    { Orden: "1", Nombre: "Reserva de salas", "Descripción": "Reservá una sala de estudio.", Enlace: "https://misalaucr.com/login.php", "Acceso rápido": "Sí" },
+    { Orden: "2", Nombre: "Banco de exámenes", "Descripción": "Exámenes por curso y semestre.", Enlace: "banco.html", "Acceso rápido": "Sí" },
+    { Orden: "3", Nombre: "Sitio de la Escuela", "Descripción": "Información oficial de la EIC.", Enlace: "https://eic.ucr.ac.cr/", "Acceso rápido": "Sí" },
+    { Orden: "4", Nombre: "Ofertas laborales", "Descripción": "Pasantías y empleos.", Enlace: "", "Acceso rápido": "Sí" },
+  ],
+};

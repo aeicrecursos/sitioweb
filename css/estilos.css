@@ -1,0 +1,251 @@
+/* =========================================================
+   Estilos de la página de la AEIC
+   Los colores y tamaños principales están en :root.
+   Si se cambia un color aquí, cambia en toda la página.
+   ========================================================= */
+
+:root {
+  /* Paleta oficial de la AEIC */
+  --marino: #023047;      /* menú, títulos, pie y texto */
+  --azul: #219ebc;        /* botones, enlaces e íconos */
+  --celeste: #8ecae6;     /* fondos suaves y detalles */
+  --amarillo: #ffb703;    /* solo para resaltar */
+
+  --celeste-suave: #eef7fb;
+  --texto-suave: #3d6275;
+  --borde: #dbe7ee;
+  --blanco: #ffffff;
+
+  --radio: 20px;
+  --ancho-maximo: 1200px;
+  --fuente-titulos: "Montserrat", system-ui, sans-serif;
+  --fuente-texto: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  color: var(--marino);
+  background: var(--blanco);
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; margin: 0; }
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.oculto-visual {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 12px 22px;
+  border-radius: 999px; border: none;
+  font: 700 15px var(--fuente-texto);
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+}
+.boton:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.boton-amarillo { background: var(--amarillo); color: var(--marino); }
+.boton-marino { background: var(--marino); color: var(--blanco); }
+.boton-blanco { background: var(--blanco); color: var(--marino); }
+.boton-borde { background: transparent; color: var(--blanco); border: 2px solid var(--celeste); }
+
+.enlace-mas {
+  display: inline-block; margin-top: 14px;
+  color: #1a7f98; font-weight: 700;
+}
+.enlace-mas:hover { text-decoration: underline; }
+
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+
+/* ---------- Encabezado y menú ---------- */
+.encabezado { background: var(--marino); position: sticky; top: 0; z-index: 20; }
+.encabezado .contenedor {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 68px; gap: 16px;
+}
+.logo-caja { background: var(--blanco); border-radius: 12px; padding: 4px 8px; }
+.logo-caja img { height: 40px; width: auto; }
+
+.menu-escritorio { display: none; }
+.menu-escritorio a {
+  color: var(--blanco); font: 700 15px var(--fuente-titulos);
+  padding: 8px 4px; border-bottom: 3px solid transparent;
+}
+.menu-escritorio a:hover,
+.menu-escritorio a[aria-current="page"] { border-bottom-color: var(--amarillo); }
+.menu-escritorio a.boton { color: var(--marino); border: none; padding: 12px 20px; font-size: 15px; }
+
+.boton-menu {
+  width: 48px; height: 48px; border-radius: 12px; border: none;
+  background: var(--amarillo); color: var(--marino);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+
+/* Menú de celular (pantalla completa) */
+.menu-celular {
+  position: fixed; inset: 0; z-index: 30;
+  background: var(--marino); color: var(--blanco);
+  display: flex; flex-direction: column;
+  padding: 10px 16px 24px;
+  overflow-y: auto;
+}
+.menu-celular[hidden] { display: none; }
+.menu-celular .fila-superior { display: flex; align-items: center; justify-content: space-between; min-height: 58px; }
+.menu-celular nav { display: flex; flex-direction: column; margin-top: 16px; }
+.menu-celular nav a {
+  font: 800 26px var(--fuente-titulos);
+  padding: 14px 8px; border-bottom: 1px solid rgba(255,255,255,.15);
+}
+.menu-celular nav a[aria-current="page"] { color: var(--amarillo); }
+.menu-celular .acciones { margin-top: auto; padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.menu-celular .acciones .boton { width: 100%; }
+.menu-celular .instagram { color: var(--celeste); text-align: center; padding-top: 4px; }
+
+@media (min-width: 900px) {
+  .menu-escritorio { display: flex; align-items: center; gap: 24px; }
+  .boton-menu { display: none; }
+  .logo-caja img { height: 48px; }
+}
+
+/* ---------- Secciones ---------- */
+.seccion { padding: 36px 0 8px; }
+.seccion-titulo { font-size: 24px; font-weight: 800; margin-bottom: 16px; }
+@media (min-width: 900px) {
+  .seccion { padding: 56px 0 8px; }
+  .seccion-titulo { font-size: 34px; margin-bottom: 24px; }
+}
+
+/* Foto de relleno cuando todavía no hay foto real */
+.foto-relleno {
+  background-color: #5f8fa6;
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.08) 0 12px, transparent 12px 24px);
+}
+
+/* ---------- Portada: aviso destacado ---------- */
+.portada {
+  position: relative; min-height: 470px;
+  display: flex; align-items: flex-end;
+  background-size: cover; background-position: center;
+}
+.portada .contenedor { padding-top: 16px; padding-bottom: 16px; }
+.portada-tarjeta {
+  background: rgba(2, 48, 71, .88); color: var(--blanco);
+  border-radius: var(--radio); padding: 22px; max-width: 720px;
+}
+.portada-tarjeta h1 { font-size: 28px; font-weight: 800; margin: 12px 0 8px; }
+.portada-tarjeta p { margin: 0 0 16px; color: #d6eef7; font-size: 15px; }
+@media (min-width: 900px) {
+  .portada { min-height: 560px; }
+  .portada .contenedor { padding-bottom: 56px; }
+  .portada-tarjeta { padding: 36px 40px; }
+  .portada-tarjeta h1 { font-size: 48px; }
+  .portada-tarjeta p { font-size: 18px; }
+}
+
+.etiqueta {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em;
+  padding: 4px 10px; border-radius: 999px; text-transform: uppercase;
+  background: var(--celeste); color: var(--marino);
+}
+.etiqueta-destacado, .etiqueta-actividad { background: var(--amarillo); color: var(--marino); }
+.etiqueta-aviso { background: var(--celeste); color: var(--marino); }
+.etiqueta-academico { background: var(--azul); color: var(--blanco); }
+
+/* ---------- Accesos rápidos ---------- */
+.accesos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.acceso {
+  border-radius: var(--radio); padding: 18px; min-height: 120px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  font: 800 17px var(--fuente-titulos);
+  transition: transform .15s ease;
+}
+.acceso:hover { transform: translateY(-3px); }
+.acceso svg { width: 30px; height: 30px; }
+.color-0 { background: var(--amarillo); color: var(--marino); }
+.color-1 { background: var(--azul); color: var(--blanco); }
+.color-2 { background: var(--marino); color: var(--blanco); }
+.color-3 { background: var(--celeste); color: var(--marino); }
+@media (min-width: 900px) {
+  .accesos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .acceso { min-height: 170px; padding: 26px; font-size: 21px; }
+  .acceso svg { width: 40px; height: 40px; }
+}
+
+/* ---------- Próximas actividades ---------- */
+.actividades { display: grid; gap: 10px; }
+.actividad {
+  display: flex; gap: 14px; align-items: center;
+  background: var(--celeste-suave); border-radius: 16px; padding: 12px;
+}
+.actividad-fecha {
+  width: 60px; height: 64px; flex-shrink: 0; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--fuente-titulos);
+}
+.actividad-fecha .dia { font-weight: 800; font-size: 24px; line-height: 1; }
+.actividad-fecha .mes { font-weight: 700; font-size: 12px; text-transform: uppercase; }
+.actividad h3 { font: 700 16px var(--fuente-texto); }
+.actividad p { margin: 4px 0 0; font-size: 13px; color: var(--texto-suave); }
+.actividad a { color: #1a7f98; font-weight: 700; }
+@media (min-width: 900px) { .actividades { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+
+/* ---------- Noticias ---------- */
+.noticias { display: grid; gap: 14px; }
+.noticia {
+  border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden;
+  background: var(--blanco); display: flex; flex-direction: column;
+}
+.noticia-foto { height: 180px; background-size: cover; background-position: center; }
+.noticia-cuerpo { padding: 16px; }
+.noticia h3 { font-size: 18px; font-weight: 700; margin: 10px 0 4px; }
+.noticia p { margin: 0; font-size: 14px; color: var(--texto-suave); }
+@media (min-width: 900px) { .noticias { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+
+/* ---------- Galería ---------- */
+.galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.galeria > * { height: 150px; border-radius: 16px; background-size: cover; background-position: center; }
+@media (min-width: 900px) { .galeria { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .galeria > * { height: 200px; } }
+
+/* ---------- Buzón de sugerencias ---------- */
+.buzon { background: var(--celeste); border-radius: var(--radio); padding: 22px; }
+.buzon h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.buzon p { margin: 0 0 14px; font-size: 15px; }
+@media (min-width: 900px) {
+  .buzon { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 32px 40px; }
+  .buzon p { margin: 0; }
+}
+
+/* ---------- Pie de página ---------- */
+.pie { background: var(--marino); color: var(--blanco); margin-top: 40px; padding: 28px 0; }
+.pie .contenedor { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.pie img { width: 88px; height: 88px; border-radius: 50%; }
+.pie .nombre { margin: 0; font: 800 16px var(--fuente-titulos); }
+.pie .correo { color: #b9dcec; }
+.pie .correo:hover { text-decoration: underline; }
+@media (min-width: 900px) {
+  .pie .contenedor { flex-direction: row; text-align: left; gap: 24px; }
+  .pie .datos { flex: 1; }
+}
+
+/* ---------- Página "en construcción" ---------- */
+.pronto { padding: 64px 0; text-align: center; }
+.pronto h1 { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
+.pronto p { color: var(--texto-suave); margin: 0 0 24px; }
+
+/* Mensaje cuando algo no carga */
+.aviso-vacio { color: var(--texto-suave); font-size: 15px; margin: 0; }

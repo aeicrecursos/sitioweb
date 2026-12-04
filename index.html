@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEIC · Asociación de Estudiantes de Ingeniería Civil UCR</title>
+  <meta name="description" content="Noticias, actividades, banco de exámenes y enlaces útiles para estudiantes de Ingeniería Civil de la UCR.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/configuracion.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/componentes.js" defer></script>
+  <script src="js/inicio.js" defer></script>
+</head>
+<body data-pagina="inicio">
+
+  <!-- El encabezado y el menú se agregan desde js/componentes.js -->
+  <div id="encabezado"></div>
+
+  <main>
+    <!-- 1. Aviso destacado (pestaña "Avisos", columna Destacado = Sí) -->
+    <section class="portada" id="destacado" aria-label="Aviso destacado"></section>
+
+    <!-- 2. Accesos rápidos (pestaña "Recursos", columna Acceso rápido = Sí) -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Accesos rápidos</h2>
+        <div class="accesos" id="accesos"></div>
+      </div>
+    </section>
+
+    <!-- 3. Próximas actividades (pestaña "Calendario") -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Próximas actividades</h2>
+        <div class="actividades" id="actividades"></div>
+        <a class="enlace-mas" href="noticias.html#calendario">Ver calendario completo</a>
+      </div>
+    </section>
+
+    <!-- 4. Últimas noticias (pestaña "Avisos") -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Últimas noticias</h2>
+        <div class="noticias" id="noticias"></div>
+        <a class="enlace-mas" href="noticias.html">Ver todas las noticias</a>
+      </div>
+    </section>
+
+    <!-- 5. Galería (por ahora espacios para fotos; se llenará cuando tengamos las fotos) -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Así vivimos la carrera</h2>
+        <div class="galeria">
+          <div class="foto-relleno"></div>
+          <div class="foto-relleno"></div>
+          <div class="foto-relleno"></div>
+          <div class="foto-relleno"></div>
+        </div>
+        <a class="enlace-mas" href="https://www.instagram.com/aeic_ucr/">Ver más en Instagram</a>
+      </div>
+    </section>
+
+    <!-- 6. Buzón de sugerencias -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="buzon">
+          <div>
+            <h2>¿Tenés una idea o sugerencia?</h2>
+            <p>La AEIC te lee. Contanos qué podemos mejorar.</p>
+          </div>
+          <a class="boton boton-marino" href="https://forms.gle/CDkoqywQiLWQoYfbA">Buzón de sugerencias</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- El pie de página se agrega desde js/componentes.js -->
+  <div id="pie"></div>
+</body>
+</html>
