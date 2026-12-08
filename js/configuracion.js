@@ -21,6 +21,10 @@ const CONFIG = {
      La AEIC los revisa y los pasa a la carpeta del curso. */
   aportarBanco: "https://drive.google.com/drive/folders/15jB8k8r4h1WvakuZEX2ildIMC5vYqG7T?usp=sharing",
 
+  /* Categorías de la pulpería, en el orden en que salen los filtros.
+     En la hoja, la columna "Categoría" debe decir uno de estos nombres. */
+  categoriasPulperia: ["Bebidas", "Galletas", "Helados", "Paquetillos"],
+
   /* Textos de la página "Sobre la AEIC".
      Si se dejan vacíos, la página muestra un mensaje de "pronto". */
   quienesSomos: "Somos la Asociación de Estudiantes de Ingeniería Civil de la Universidad de Costa Rica. Nuestro propósito es acompañar a la comunidad estudiantil en su día a día: te ayudamos con información general, material de práctica y otros servicios pensados para que avancés en la carrera. Si necesitás algo, acercate a nuestra oficina o escribinos.",

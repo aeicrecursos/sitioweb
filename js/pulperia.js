@@ -39,19 +39,22 @@ function tarjetaProducto(p) {
 }
 
 function dibujarCategorias() {
-  const categorias = ["Todo", ...new Set(PRODUCTOS.map(p => p["Categoría"]).filter(Boolean))];
-  document.getElementById("categorias").innerHTML = categorias.length > 2 ? categorias.map(c =>
+  /* Primero las categorías fijas de configuracion.js; después cualquier otra que aparezca en la hoja. */
+  const fijas = CONFIG.categoriasPulperia || [];
+  const extra = PRODUCTOS.map(p => p["Categoría"]).filter(c => c && !fijas.some(f => normalizar(f) === normalizar(c)));
+  const categorias = ["Todo", ...new Set([...fijas, ...extra])];
+  document.getElementById("categorias").innerHTML = categorias.map(c =>
     `<button type="button" class="filtro" aria-pressed="${c === categoriaActual}" data-categoria="${escapar(c)}">${escapar(c)}</button>`
-  ).join("") : "";
+  ).join("");
 }
 
 function dibujarProductos() {
   const soloDisponibles = document.getElementById("solo-disponibles").checked;
   const lista = PRODUCTOS
-    .filter(p => categoriaActual === "Todo" || p["Categoría"] === categoriaActual)
+    .filter(p => categoriaActual === "Todo" || normalizar(p["Categoría"]) === normalizar(categoriaActual))
     .filter(p => !soloDisponibles || estadoProducto(p.Disponible).clase !== "estado-no");
   document.getElementById("productos").innerHTML =
-    lista.map(tarjetaProducto).join("") || '<p class="aviso-vacio">No hay productos para mostrar con estos filtros.</p>';
+    lista.map(tarjetaProducto).join("") || '<p class="aviso-vacio">Por ahora no hay productos en esta categoría.</p>';
 }
 
 async function cargarPulperia() {

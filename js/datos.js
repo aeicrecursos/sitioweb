@@ -155,8 +155,8 @@ const DATOS_EJEMPLO = {
   ],
   "Pulpería": [
     { Producto: "Ejemplo: café", "Categoría": "Bebidas", Precio: "500", Disponible: "Sí", "Foto (enlace)": "", "Descripción": "" },
-    { Producto: "Ejemplo: galletas", "Categoría": "Snacks", Precio: "400", Disponible: "Pocas", "Foto (enlace)": "", "Descripción": "" },
-    { Producto: "Ejemplo: lapicero", "Categoría": "Útiles", Precio: "300", Disponible: "No", "Foto (enlace)": "", "Descripción": "Azul o negro." },
-    { Producto: "Ejemplo: refresco", "Categoría": "Bebidas", Precio: "₡700", Disponible: "Sí", "Foto (enlace)": "", "Descripción": "" },
+    { Producto: "Ejemplo: galletas", "Categoría": "Galletas", Precio: "400", Disponible: "Pocas", "Foto (enlace)": "", "Descripción": "" },
+    { Producto: "Ejemplo: paleta", "Categoría": "Helados", Precio: "600", Disponible: "No", "Foto (enlace)": "", "Descripción": "" },
+    { Producto: "Ejemplo: papas", "Categoría": "Paquetillos", Precio: "₡700", Disponible: "Sí", "Foto (enlace)": "", "Descripción": "" },
   ],
 };
