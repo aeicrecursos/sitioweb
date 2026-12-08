@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulpería · AEIC</title>
+  <meta name="description" content="Productos, precios y disponibilidad de la pulpería de la AEIC.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/configuracion.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/componentes.js" defer></script>
+  <script src="js/pulperia.js" defer></script>
+</head>
+<body data-pagina="pulperia">
+  <div id="encabezado"></div>
+
+  <main>
+    <section class="cabecera-seccion cabecera-amarilla">
+      <div class="contenedor">
+        <h1>Pulpería AEIC</h1>
+        <p>Lo que tenemos en la oficina, con precio y disponibilidad. Pasá por la oficina en el tercer piso del edificio administrativo de Ingeniería.</p>
+      </div>
+    </section>
+
+    <!-- Productos de la pestaña "Pulpería" de la hoja -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="filtros" id="categorias" role="group" aria-label="Filtrar por categoría"></div>
+        <label class="casilla"><input type="checkbox" id="solo-disponibles"> Mostrar solo lo disponible</label>
+        <div class="productos" id="productos"><p class="aviso-vacio">Cargando…</p></div>
+        <p class="nota-pequena">Los precios y la disponibilidad pueden cambiar durante el día.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="pie"></div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preguntas frecuentes · AEIC</title>
+  <meta name="description" content="Respuestas a las dudas más comunes de estudiantes de Ingeniería Civil UCR.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/configuracion.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/componentes.js" defer></script>
+  <script src="js/preguntas.js" defer></script>
+</head>
+<body data-pagina="preguntas">
+  <div id="encabezado"></div>
+
+  <main>
+    <section class="cabecera-seccion cabecera-celeste">
+      <div class="contenedor">
+        <h1>Preguntas frecuentes</h1>
+        <p>Las dudas más comunes sobre la AEIC, el banco de exámenes y trámites de la carrera.</p>
+        <label for="buscar-pregunta">Buscar una pregunta</label>
+        <input id="buscar-pregunta" class="buscador" type="search" placeholder="Ej.: reservar sala" autocomplete="off">
+      </div>
+    </section>
+
+    <!-- Preguntas de la pestaña "Preguntas" de la hoja -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div id="lista-preguntas"><p class="aviso-vacio">Cargando…</p></div>
+        <p class="aviso-vacio" id="sin-preguntas" hidden>No encontramos esa pregunta. Probá con otra palabra.</p>
+        <div class="buzon" style="margin-top: 32px">
+          <div>
+            <h2>¿No encontraste tu respuesta?</h2>
+            <p>Escribinos y te ayudamos.</p>
+          </div>
+          <a class="boton boton-marino" href="https://forms.gle/CDkoqywQiLWQoYfbA" target="_blank" rel="noopener">Buzón de sugerencias</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pie"></div>
+</body>
+</html>

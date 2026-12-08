@@ -147,4 +147,16 @@ const DATOS_EJEMPLO = {
     { Orden: "3", Puesto: "Puesto", Nombre: "Ejemplo: Nombre Apellido", "Foto (enlace)": "", Correo: "" },
     { Orden: "4", Puesto: "Puesto", Nombre: "Ejemplo: Nombre Apellido", "Foto (enlace)": "", Correo: "" },
   ],
+  Preguntas: [
+    { Orden: "1", "Categoría": "Servicios de la AEIC", Pregunta: "¿Cómo reservo una sala de estudio?", Respuesta: "Entrá a Mi Sala UCR con tu cuenta institucional y elegí el espacio y el horario.", Enlace: "https://misalaucr.com/login.php" },
+    { Orden: "2", "Categoría": "Banco de exámenes", Pregunta: "¿Cómo encuentro exámenes de un curso?", Respuesta: "En Banco de exámenes, buscá el curso por nombre o código y tocá Abrir carpeta.", Enlace: "banco.html" },
+    { Orden: "3", "Categoría": "Banco de exámenes", Pregunta: "¿Cómo aporto exámenes al banco?", Respuesta: "Subilos a la carpeta de aportes. La AEIC los revisa y los ordena en el curso correcto.", Enlace: "" },
+    { Orden: "4", "Categoría": "Contacto", Pregunta: "¿Dónde está la oficina de la AEIC?", Respuesta: "Facultad de Ingeniería, Ciudad de la Investigación. Edificio administrativo, tercer piso, frente al aula 312 (PEC).", Enlace: "" },
+  ],
+  "Pulpería": [
+    { Producto: "Ejemplo: café", "Categoría": "Bebidas", Precio: "500", Disponible: "Sí", "Foto (enlace)": "", "Descripción": "" },
+    { Producto: "Ejemplo: galletas", "Categoría": "Snacks", Precio: "400", Disponible: "Pocas", "Foto (enlace)": "", "Descripción": "" },
+    { Producto: "Ejemplo: lapicero", "Categoría": "Útiles", Precio: "300", Disponible: "No", "Foto (enlace)": "", "Descripción": "Azul o negro." },
+    { Producto: "Ejemplo: refresco", "Categoría": "Bebidas", Precio: "₡700", Disponible: "Sí", "Foto (enlace)": "", "Descripción": "" },
+  ],
 };

@@ -9,14 +9,18 @@ const PAGINAS = [
   { id: "noticias", nombre: "Noticias y actividades", archivo: "noticias.html" },
   { id: "banco", nombre: "Banco de exámenes", archivo: "banco.html" },
   { id: "recursos", nombre: "Recursos", archivo: "recursos.html" },
+  { id: "pulperia", nombre: "Pulpería", archivo: "pulperia.html" },
   { id: "sobre", nombre: "Sobre la AEIC", archivo: "sobre.html" },
+  /* soloCelular: no se muestra en el menú de computadora (para que no se llene),
+     pero sí en el menú del celular y en el pie de página. */
+  { id: "preguntas", nombre: "Preguntas frecuentes", archivo: "preguntas.html", soloCelular: true },
 ];
 
 const ICONO_MENU = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
 const ICONO_CERRAR = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
-function enlacesMenu(paginaActual) {
-  return PAGINAS.map(p =>
+function enlacesMenu(paginaActual, escritorio = false) {
+  return PAGINAS.filter(p => !(escritorio && p.soloCelular)).map(p =>
     `<a href="${p.archivo}"${p.id === paginaActual ? ' aria-current="page"' : ""}>${p.nombre}</a>`
   ).join("");
 }
@@ -27,7 +31,7 @@ function dibujarEncabezado(paginaActual) {
     <header class="encabezado">
       <div class="contenedor">
         ${logo}
-        <nav class="menu-escritorio" aria-label="Menú principal">${enlacesMenu(paginaActual)}
+        <nav class="menu-escritorio" aria-label="Menú principal">${enlacesMenu(paginaActual, true)}
           <a class="boton boton-amarillo" href="${CONFIG.reservaSalas}">Reservar sala</a>
         </nav>
         <button class="boton-menu" id="abrir-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-celular">${ICONO_MENU}</button>
@@ -69,6 +73,7 @@ function dibujarPie() {
         <div class="datos">
           <p class="nombre">Asociación de Estudiantes de Ingeniería Civil · UCR</p>
           <a class="correo" href="mailto:${CONFIG.correo}">${CONFIG.correo}</a>
+          <p class="pie-enlaces"><a href="preguntas.html">Preguntas frecuentes</a> · <a href="${CONFIG.buzon}">Buzón de sugerencias</a></p>
         </div>
         <a class="boton boton-amarillo" href="${CONFIG.instagram}">Instagram ${CONFIG.instagramUsuario}</a>
       </div>

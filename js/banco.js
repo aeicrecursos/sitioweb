@@ -60,6 +60,7 @@ function dibujarBanco(busqueda = "") {
 }
 
 async function cargarBanco() {
+  document.getElementById("aportar-banco").href = CONFIG.aportarBanco;
   const caja = document.getElementById("semestres");
   try {
     CURSOS = (await leerPestana("Banco")).filter(c => c.Curso);

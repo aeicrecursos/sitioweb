@@ -355,3 +355,47 @@ html { scroll-padding-top: 84px; }
 .mes-titulo { font-size: 18px; font-weight: 800; margin: 20px 0 10px; }
 .mes-titulo:first-child { margin-top: 0; }
 .actividad h4 { margin: 0; font: 700 16px var(--fuente-texto); }
+
+/* ---------- Pie: enlaces extra ---------- */
+.pie-enlaces { margin: 6px 0 0; font-size: 14px; color: #b9dcec; }
+.pie-enlaces a { color: var(--blanco); text-decoration: underline; }
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq-categoria { font-size: 20px; font-weight: 800; margin: 28px 0 12px; }
+.faq-categoria:first-child { margin-top: 0; }
+.faq-grupo { display: grid; gap: 10px; max-width: 820px; }
+.faq { background: var(--celeste-suave); border-radius: 16px; }
+.faq summary {
+  list-style: none; cursor: pointer; min-height: 56px; padding: 14px 18px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-weight: 700; font-size: 16px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 22px; flex-shrink: 0; }
+.faq[open] summary::after { content: "−"; }
+.faq-respuesta { padding: 0 18px 16px; }
+.faq-respuesta p { margin: 0 0 10px; font-size: 15px; color: #2d5366; }
+.faq-respuesta .enlace-mas { margin-top: 0; }
+
+/* ---------- Pulpería ---------- */
+.casilla { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; margin-bottom: 14px; cursor: pointer; }
+.casilla input { width: 20px; height: 20px; accent-color: var(--marino); }
+.productos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.producto { border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; background: var(--blanco); }
+.producto.agotado { opacity: .6; }
+.producto-foto { aspect-ratio: 1 / 1; background-size: cover; background-position: center; }
+.producto-sin-foto {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--celeste); color: var(--marino); font: 800 40px var(--fuente-titulos);
+}
+.producto-cuerpo { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.producto h3 { font-size: 16px; font-weight: 700; margin-top: 4px; }
+.producto-cuerpo p { margin: 0; font-size: 13px; color: var(--texto-suave); }
+.producto-cuerpo .producto-precio { margin-top: auto; padding-top: 6px; font: 800 20px var(--fuente-titulos); color: var(--marino); }
+.estado { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.estado-si { background: #d8f0e4; color: #0d5c36; }
+.estado-pocas { background: var(--amarillo); color: var(--marino); }
+.estado-no { background: #e6e9ec; color: #4b5560; }
+.nota-pequena { margin: 18px 0 0; font-size: 13px; color: var(--texto-suave); }
+@media (min-width: 700px) { .productos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .productos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
