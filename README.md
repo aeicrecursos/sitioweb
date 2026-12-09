@@ -20,6 +20,10 @@ Noticias, calendario, recursos, junta directiva y banco de exámenes se editan e
 | `js/banco.js`, `js/recursos.js`, `js/sobre.js`, `js/noticias.js`, `js/pulperia.js`, `js/preguntas.js` | Arman cada sección con los datos de la hoja. |
 | `img/` | Logos y favicon. |
 
+## Fotos de la galería
+
+En la pestaña **Galería** de la hoja: columna **Nombre** (descripción de la foto) y **Link** (enlace de la foto en Google Drive). Cada foto debe estar compartida como **Cualquier persona con el enlace › Lector**. La portada muestra hasta 8 fotos.
+
 ## Conectar la hoja
 
 1. En Google Sheets: **Compartir › Cualquier persona con el enlace › Lector**.

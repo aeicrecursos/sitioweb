@@ -159,4 +159,8 @@ const DATOS_EJEMPLO = {
     { Producto: "Ejemplo: paleta", "Categoría": "Helados", Precio: "600", Disponible: "No", "Foto (enlace)": "", "Descripción": "" },
     { Producto: "Ejemplo: papas", "Categoría": "Paquetillos", Precio: "₡700", Disponible: "Sí", "Foto (enlace)": "", "Descripción": "" },
   ],
+  /* Sin enlaces: la galería de ejemplo muestra los espacios de relleno. */
+  "Galería": [
+    { Nombre: "Ejemplo: Junta", Link: "" },
+  ],
 };

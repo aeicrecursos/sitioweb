@@ -104,10 +104,25 @@ function dibujarNoticias(avisos) {
   }).join("") || '<p class="aviso-vacio">Todavía no hay noticias publicadas.</p>';
 }
 
+/* ---------- 5. Galería ---------- */
+/* Muestra hasta 8 fotos de la pestaña "Galería" (Nombre, Link).
+   Si hay menos de 4, completa con espacios de relleno para que no quede vacía. */
+function dibujarGaleria(fotos) {
+  const lista = fotos
+    .map(f => ({ nombre: f.Nombre || "", url: enlaceFoto(f.Link) }))
+    .filter(f => f.url)
+    .slice(0, 8);
+  if (!lista.length) return; /* se quedan los espacios de relleno del HTML */
+  const relleno = Math.max(0, 4 - lista.length);
+  document.getElementById("galeria").innerHTML =
+    lista.map(f => `<img src="${escapar(f.url)}" alt="${escapar(f.nombre)}" loading="lazy" referrerpolicy="no-referrer">`).join("") +
+    '<div class="foto-relleno"></div>'.repeat(relleno);
+}
+
 /* ---------- Arranque ---------- */
 async function cargarPortada() {
-  const [avisos, calendario, recursos] = await Promise.all(
-    ["Avisos", "Calendario", "Recursos"].map(n => leerPestana(n).catch(() => []))
+  const [avisos, calendario, recursos, galeria] = await Promise.all(
+    ["Avisos", "Calendario", "Recursos", "Galería"].map(n => leerPestana(n).catch(() => []))
   );
   const publicados = avisos
     .filter(a => esSi(a.Publicar))
@@ -116,6 +131,7 @@ async function cargarPortada() {
   dibujarAccesos(recursos);
   dibujarActividades(calendario);
   dibujarNoticias(publicados);
+  dibujarGaleria(galeria);
 }
 
 document.addEventListener("DOMContentLoaded", cargarPortada);
